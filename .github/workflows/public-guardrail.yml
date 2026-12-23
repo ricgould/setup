@@ -1,0 +1,42 @@
+name: Public & Work-Safe Guardrail
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  leak-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Scan tracked files for personal data or secrets
+        run: |
+          set -euo pipefail
+          failed=0
+
+          # Collect tracked files excluding this workflow definition
+          files=$(git ls-files | grep -v '^\.github/workflows/public-guardrail\.yml$' || true)
+          if [ -z "$files" ]; then
+            exit 0
+          fi
+
+          check_pattern() {
+            local label="$1"
+            local regex="$2"
+            if echo "$files" | xargs grep -nE "$regex" 2>/dev/null; then
+              echo "::error::Blocked by guardrail [$label]"
+              failed=1
+            fi
+          }
+
+          check_pattern "Email address" '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+          check_pattern "Google Drive/Sheets/Docs link or CLI" '(docs|drive)\.google\.com|gsheets|gdrive'
+          check_pattern "Credential or token prefix" '(ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|AKIA[0-9A-Z]{16}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY)'
+
+          if [ "$failed" -ne 0 ]; then
+            echo "Public repo guardrail failed. Remove personal data or secrets before merging."
+            exit 1
+          fi
+          echo "Guardrail passed: no emails, Drive/Sheets references, or secret patterns found."
