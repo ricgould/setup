@@ -45,7 +45,7 @@ Copy these tokens verbatim as the starting point for any HTML/CSS deliverable:
 ## 2. Structural Patterns
 
 - **Borders & elevation:** `1px solid var(--border)` on outer frames and primary section bands; `1px solid var(--border-subtle)` on interior splits and table hairlines. Zero drop shadows, zero glassmorphism.
-- **Visible grid:** Align content on a clean flush grid with explicit `1px` rules and generous padding (`16px–28px`). Keep everything on warm paper surfaces rather than floating white cards.
+- **Visible grid:** Align content on a clean flush grid with explicit `1px` rules and generous padding (`16px–28px`). Keep every surface—including overlays, tooltips, and popovers—on warm paper rather than inverted dark boxes or floating white cards.
 - **Typography hierarchy:**
   - Headings & prose: `--font-sans`, semibold (`600`) for headings with restrained tracking (`-0.015em`) and regular (`400`) for body copy. Let the font disappear behind the content.
   - Data, table headers, labels, metadata, footnotes: `--font-mono`, `font-variant-numeric: tabular-nums`.
