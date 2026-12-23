@@ -4,7 +4,7 @@ description: Apply an understated warm technical-manual visual system (cream pap
 ---
 # Design System
 
-Use this skill to produce analyses, memos, decks, charts, HTML artifacts, and styled documents in an understated warm technical-manual visual system. For writing tone and learning rules, see [`../../AGENTS.md`](../../AGENTS.md).
+Use this skill to produce analyses, memos, decks, charts, HTML artifacts, and styled documents in an understated warm technical-manual visual system. For writing tone and learning rules, see [`../../rules/voice.md`](../../rules/voice.md) and [`../../rules/learning.md`](../../rules/learning.md).
 
 ## 1. Design Tokens (HTML, Slides, Styled Docs)
 
@@ -51,7 +51,7 @@ Copy these tokens verbatim as the starting point for any HTML/CSS deliverable:
   - Data, table headers, labels, metadata, footnotes: `--font-mono`, `font-variant-numeric: tabular-nums`.
 - **Tables:** Left-align text, right-align numbers (`tabular-nums`), `1px solid var(--border)` top/bottom rules, `--bg-paper` header row, `--border-subtle` inner hairlines.
 - **Callouts (Caveats / Edge Cases / Verdict):** Use clean `1px` full-border boxes with a subtle `--bg-paper` header strip—no thick left-border accent callout bars.
-- **Interactive glossary terms (HTML walkthroughs & deep-dives):** Wire defined terms with a standardized dashed underline hover-tooltip + click-inline glossary expansion—no bare bolded terms.
+- **Interactive glossary terms (HTML walkthroughs & deep-dives):** Wire defined terms with a dashed underline and **hover-only** tooltip—no bare bolded terms, no click-to-expand, and no meta-instructions explaining how to hover.
 
 ## 3. Charts & Data Visuals
 
