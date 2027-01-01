@@ -46,6 +46,9 @@ Copy these tokens verbatim as the starting point for any HTML/CSS deliverable:
 
 - **Borders & elevation:** `1px solid var(--border)` on outer frames and primary section bands; `1px solid var(--border-subtle)` on interior splits and table hairlines. Zero drop shadows, zero glassmorphism.
 - **Visible grid:** Align content on a clean flush grid with explicit `1px` rules and generous padding (`16px–28px`). Keep every surface—including inline HTML widgets, overlays, tooltips, and popovers—on warm paper rather than host dark themes, inverted dark boxes, or floating white cards.
+- **No horizontal clipping:** Avoid wide fixed-width `<pre>` comment columns that clip past the right edge; use responsive wrapping grids for annotated trees and side-by-side comparisons.
+- **Interactive animations (walkthroughs):** Default to **paused** with an explicit Play/Pause control, calm step pacing (~5s/step), and fixed column widths (`table-layout: fixed`) so animated tables never jitter.
+- **Restrained accent fills:** Reserve solid `--accent-pine` for primary CTA controls; use `1px solid var(--border)` with `--bg-paper` or semantic tint fills for active state pills and badges.
 - **Typography hierarchy:**
   - Headings & prose: `--font-sans`, semibold (`600`) for headings with restrained tracking (`-0.015em`) and regular (`400`) for body copy. Let the font disappear behind the content.
   - Data, table headers, labels, metadata, footnotes: `--font-mono`, `font-variant-numeric: tabular-nums`.
@@ -56,6 +59,7 @@ Copy these tokens verbatim as the starting point for any HTML/CSS deliverable:
 ## 3. Charts & Data Visuals
 
 - **Direct labeling first:** Put series names and key endpoint values directly next to the line or bar. Skip legends whenever direct labels fit cleanly.
+- **Self-explanatory axes:** Label every chart axis in plain English with concrete endpoint labels—never leave abstract or undefined axis terms.
 - **Canvas integration:** Integrate diagrams seamlessly into the canvas—no clunky secondary "pasted box" outlines.
 - **High ink ratio:** Thin muted gridlines (`#DDD9CE`, horizontal only when possible), crisp `1px` baseline axis (`#2C2B28`), zero 3D effects, zero gradients, zero drop shadows.
 - **Color discipline:** Render context/comparison series in muted warm gray (`#85827A`); apply Pine, Slate, and Amber strictly by semantic meaning.
