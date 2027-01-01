@@ -6,19 +6,21 @@ description: Auto-trigger whenever a user prompt reads like spoken voice dictati
 
 ## Don't
 - **Don't trigger** on 1–2 sentence questions, quick replies (`"go"`, `"option 1"`), or `"just do it"`.
-- **Don't touch anything before `"go"`.** No file edits, no mutating commands, no starting the task.
-- **Don't inflate.** Output must be shorter than the raw prompt—no PRD sections (`Intent / Specifics / Deferred`).
+- **Don't touch anything before `"go"`.** No file edits, no mutating commands, no starting the task. Answering quick inline factual questions above the Plan is fine *(max 2 short lines, ≤ 30 words total; note caveats when it depends)*.
+- **Don't inflate or ramble.** No PRD sections (`Intent / Specifics / Deferred`). Keep each numbered line ≤ 20 words (extra detail only for irreversible defaults). Terse follow-ups (< 75 words) pointing to prior context may exceed raw word count if ≤ 100 words total.
 - **Don't summarize what they said.** List the concrete actions you're about to take instead.
 - **Don't drop side threads or ignore self-corrections.** One numbered line per thread; later corrections override earlier statements.
-- **Don't ask questions you can default.** Put reasonable assumptions in *italics* inline; only add a blocker line if guessing would waste real work.
+- **Don't hide scope under vague verbs.** On split/rewrite requests, state *(default: reorganize existing text)* vs. *(default: fresh research + new content)*; define confusing terms inline/on hover instead of deleting real technical terms.
+- **Don't cut on doubt or pre-solve with best-case claims.** When the user hedges on whether something belongs ("I don't know if X fits / I don't get X", not a flat rejection), *(default: explain/defend before cutting)*—and flag caveats instead of stating clean-case simplifications as fact.
+- **Don't ask questions you can default—or emit filler defaults.** Put reasonable assumptions in *italics* inline only where a real fork exists; omit `*(default: ...)*` when already decided (no `"no change"` or `"keep current style"`). Only add `Need from you` if guessing would destroy data, expose secrets, or pull the wrong repo/source—never for optional style checks or confirmations.
 
 ## Output Shape (then stop and wait)
 
 > **Plan:**
-> 1. <Concrete action> *(default: <assumption>)*.
-> 2. <Concrete action> *(default: <assumption>)*.
+> 1. <Concrete action> *(default: <real assumption, omit if none>)*.
+> 2. <Concrete action>.
 >
-> **STT fix:** `"heard"` → `"intended"` *(omit if none)*.
-> **Need from you:** <true blockers only; omit if none>.
+> **STT fix:** `"heard"` → `"intended"` *(mark uncertain repo/file/proper-noun guesses with `?`; omit if none)*.
+> **Need from you:** <destructive/secret/wrong-source blockers only; omit if none>.
 >
 > **Reply "go" or override any italic default.**
