@@ -11,6 +11,7 @@ Personal baseline for reusable AI agent rules and skills. Kept simple, modular, 
 - [`skills/`](skills/) — **On-demand** playbooks (shared `SKILL.md` standard)
   - [`skills/design/SKILL.md`](skills/design/SKILL.md) — Warm technical-manual visual system, semantic tokens, layout rules, and charts
   - [`skills/voice-compress/SKILL.md`](skills/voice-compress/SKILL.md) — Compress dictated or multi-thread prompts into a 5-second Action Receipt
+  - [`skills/show-me/SKILL.md`](skills/show-me/SKILL.md) — Turn abstract or unclear AI responses into concrete visual explanations using design, voice, and learning rules
 
 ## How to Wire Across Tools
 
