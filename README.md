@@ -19,6 +19,6 @@ Personal baseline for reusable AI agent rules and skills. Kept simple, modular, 
 
 | Tool | Always-On Rules (`rules/*.md`) | On-Demand Skills (`skills/*`) |
 | :--- | :--- | :--- |
-| **Antigravity** | Symlink or copy `rules/*.md` into `.agents/rules/` (project) or `~/.gemini/config/`. | Symlink or copy `skills/*` into `.agents/skills/`. |
+| **Antigravity** | Local: symlink or copy `rules/*.md` (includes `trigger: always_on`) into `.agents/rules/` (project) or `~/.gemini/config/rules/` (global). Remote Agents: `.agents/rules/*.md` loads when attached; for every remote chat, sync a personal `house-rules` skill under **Plugins → Skills**. | Symlink or copy `skills/*` into `.agents/skills/` (project) or upload under **Plugins → Skills** (Remote Agents). |
 | **Claude Code** | Symlink or copy `rules/*.md` into `~/.claude/rules/` (global) or `.claude/rules/` (project), or import them via `@/path/to/setup/rules/voice.md` in `~/.claude/CLAUDE.md`. | Symlink or copy `skills/*` into `~/.claude/skills/` (global) or `.claude/skills/` (project). |
 | **Claude Enterprise (Web)** | Paste the rule files you want into **Profile Preferences** or **Project Instructions**. | Upload each `skills/<name>/` folder under **Customize → Skills**. |

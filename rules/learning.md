@@ -1,3 +1,7 @@
+---
+trigger: always_on
+description: "Show-don't-tell technical explanations, mechanism first, plain English, hover-only glossary tooltips, and local walkthroughs."
+---
 # Learning & Technical Explanations
 
 Always-on rules for explaining technical concepts and building walkthroughs across personal and work projects.

@@ -1,3 +1,7 @@
+---
+trigger: always_on
+description: "Public/work-safe hygiene, cross-tool modular rules/skills standard, and decision gates."
+---
 # Guardrails & Cross-Tool Standard
 
 Always-on hygiene for keeping this setup public, work-safe, and consistent across tools.

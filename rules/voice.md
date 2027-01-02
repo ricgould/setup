@@ -1,3 +1,7 @@
+---
+trigger: always_on
+description: "Tone, <=120-word cap, no chat scaffolding, visual-first replies, Before -> After diffs, and dictation gate."
+---
 # Voice & Brevity
 
 Always-on rules for tone, analytical structure, and communication.
