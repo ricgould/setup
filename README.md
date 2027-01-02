@@ -10,6 +10,7 @@ Personal baseline for reusable AI agent rules and skills. Kept simple, modular, 
   - [`rules/guardrails.md`](rules/guardrails.md) — Public/work-safe hygiene, cross-tool standard, and decision gates
 - [`skills/`](skills/) — **On-demand** playbooks (shared `SKILL.md` standard)
   - [`skills/design/SKILL.md`](skills/design/SKILL.md) — Warm technical-manual visual system, semantic tokens, layout rules, and charts
+  - [`skills/root-cause/SKILL.md`](skills/root-cause/SKILL.md) — Iterative "Why?" root cause analysis (`/root-cause`) with branching, evidence tags, and reverse-check
   - [`skills/voice-compress/SKILL.md`](skills/voice-compress/SKILL.md) — Compress dictated or multi-thread prompts into a 5-second Action Receipt
   - [`skills/show-me/SKILL.md`](skills/show-me/SKILL.md) — Turn abstract or unclear AI responses into concrete visual explanations using design, voice, and learning rules
 
